@@ -56,7 +56,6 @@ export type PortfolioData = {
   locationLink: string;
   description: string;
   summary: string;
-  avatarUrl: string;
   labels: {
     about: string;
     cases: string;

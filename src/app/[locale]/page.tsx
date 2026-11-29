@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import CaseStudiesSection from "@/components/section/case-studies-section";
 import ContactSection from "@/components/section/contact-section";
 import ProjectsSection from "@/components/section/projects-section";
@@ -18,19 +17,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="relative flex min-h-dvh flex-col gap-16 sm:gap-20">
-      <section id="hero" className="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
-        <div className="space-y-6">
-          <p className="text-sm font-medium tracking-wide text-muted-foreground">{data.name} · Backend Engineer</p>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">{copy.title}</h1>
-          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{data.summary}</p>
-          <div className="flex flex-wrap gap-3 text-sm">
-            <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-              {copy.cases}<ArrowRight className="size-4" aria-hidden />
-            </a>
-            <a href={`mailto:${data.contact.email}`} className="rounded-md border px-4 py-3 font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{copy.contact}</a>
-          </div>
+      <section id="hero" className="space-y-6">
+        <p className="text-sm font-medium tracking-wide text-muted-foreground">{data.name} · Backend Engineer</p>
+        <h1 className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">{copy.title}</h1>
+        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{data.summary}</p>
+        <div className="flex flex-wrap gap-3 text-sm">
+          <a href="#projects" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-3 font-medium text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            {copy.cases}<ArrowRight className="size-4" aria-hidden />
+          </a>
+          <a href={`mailto:${data.contact.email}`} className="rounded-md border px-4 py-3 font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{copy.contact}</a>
         </div>
-        <img src={data.avatarUrl} alt={data.name} width={96} height={96} className="hidden size-24 rounded-full border object-cover sm:block" />
       </section>
 
       <CaseStudiesSection caseStudies={data.caseStudies} labels={data.labels} />

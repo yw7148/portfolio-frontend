@@ -21,7 +21,6 @@ export const portfolioKo = {
     "해결할 문제를 정의하고, 그에 맞는 설계 기준을 세우는 Kotlin/Spring 백엔드 엔지니어입니다.",
   summary:
     "요구사항의 목적을 파악해 시스템이 지켜야 할 조건과 완료의 기준을 정합니다. 구현 이후의 데이터와 후속 처리까지 추적해, 의도한 결과에 도달했는지 확인합니다.",
-  avatarUrl: "/assets/img/youngwon.png",
   labels: {
     about: "소개",
     cases: "대표 프로젝트 사례",

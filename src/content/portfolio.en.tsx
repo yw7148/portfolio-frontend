@@ -24,7 +24,7 @@ export const portfolioEn = {
   avatarUrl: "/assets/img/youngwon.png",
   labels: {
     about: "About",
-    experience: "Backend engineering experience",
+    experience: "Experience",
     strength: "Strength",
     cases: "Featured case study",
     role: "My role",
@@ -98,9 +98,9 @@ export const portfolioEn = {
     },
     {
       company: "CJ CheilJedang",
-      role: "Backend Developer",
+      role: "Full-stack Developer",
       period: "Jan 2022 – Dec 2024",
-      description: "Built the backend for an AI and data science platform. Worked with product planners and interviewed users to rebuild a legacy service.",
+      description: "Worked across UI development, APIs, and deployment. Built an analytics platform for the AI and data science team and worked with product planners and users to rebuild a legacy service.",
       strength: "I design queries around how data is used. Elasticsearch indexing cut substring search latency from about 20 seconds to 0.7 seconds.",
     },
     {

@@ -25,6 +25,14 @@ export type SkillItem = {
   icon?: string;
 };
 
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  period: string;
+  description: string;
+  strength: string;
+};
+
 export type ProjectItem = {
   title: string;
   description: string;
@@ -59,9 +67,9 @@ export type PortfolioData = {
   avatarUrl: string;
   labels: {
     about: string;
+    experience: string;
+    strength: string;
     cases: string;
-    casesTitle: string;
-    casesDescription: string;
     role: string;
     problem: string;
     decision: string;
@@ -83,7 +91,9 @@ export type PortfolioData = {
     social: Record<string, SocialItem>;
   };
   skills: SkillItem[];
-  caseStudies: CaseStudyItem[];
+  experience: ExperienceItem[];
+  featuredCase: CaseStudyItem;
+  relatedCase: WritingItem & { id: string };
   writing: WritingItem[];
   projects: ProjectItem[];
 };

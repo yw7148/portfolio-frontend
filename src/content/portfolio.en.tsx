@@ -21,7 +21,6 @@ export const portfolioEn = {
     "Kotlin/Spring backend engineer who defines problems and establishes design criteria to solve them.",
   summary:
     "I clarify the goals behind requirements to define the conditions the system must uphold and the criteria for completion. I trace data and downstream processing beyond implementation to verify that the intended outcome is achieved.",
-  avatarUrl: "/assets/img/youngwon.png",
   labels: {
     about: "About",
     cases: "Selected project cases",

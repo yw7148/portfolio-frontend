@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import CaseStudiesSection from "@/components/section/case-studies-section";
 import ContactSection from "@/components/section/contact-section";
+import ExperienceSection from "@/components/section/experience-section";
 import ProjectsSection from "@/components/section/projects-section";
 import { getPortfolio } from "@/content";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -13,7 +14,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     contact: "연락하기", cases: "대표 사례 보기", skills: "주로 사용하는 기술",
   } : {
     title: "I define the problem and set the design criteria to solve it.",
-    contact: "Get in touch", cases: "Explore project cases", skills: "Core technologies",
+    contact: "Get in touch", cases: "View the featured case", skills: "Core technologies",
   };
 
   return (
@@ -33,7 +34,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <img src={data.avatarUrl} alt={data.name} width={96} height={96} className="hidden size-24 rounded-full border object-cover sm:block" />
       </section>
 
-      <CaseStudiesSection caseStudies={data.caseStudies} labels={data.labels} />
+      <ExperienceSection experience={data.experience} title={data.labels.experience} strengthLabel={data.labels.strength} />
+
+      <CaseStudiesSection featuredCase={data.featuredCase} relatedCase={data.relatedCase} labels={data.labels} />
 
       <section id="writing" aria-labelledby="writing-title" className="space-y-6 scroll-mt-24">
         <div className="space-y-3">
@@ -52,7 +55,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </article>
           ))}
         </div>
-        <a href="https://blog.youngwon.me" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm text-sm font-medium underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{data.labels.blog}<ArrowUpRight className="size-4" aria-hidden /></a>
       </section>
 
       <ProjectsSection items={data.projects} title={data.labels.projects} description={data.labels.projectsDescription} />

@@ -7,7 +7,7 @@ import {
   MailIcon,
 } from "lucide-react";
 
-const SOURCE_URL = "https://github.com/yw7148/portfolio-frontend";
+const SOURCE_URL = "https://github.com/yw7148/youngwon-frontend";
 const GITHUB_URL = "https://github.com/yw7148";
 const EMAIL_URL = "mailto:youngwon@youngwon.me";
 

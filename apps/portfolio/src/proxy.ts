@@ -1,7 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { isLocale, routing, type Locale } from "@/i18n/routing";
-
-const localeCookieName = "NEXT_LOCALE";
+import { isLocale, localeCookieName, routing, type Locale } from "@/i18n/routing";
 
 function getLocaleFromPathname(pathname: string): Locale | null {
   const [, segment] = pathname.split("/");
@@ -38,5 +36,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  matcher: "/((?!(?:admin|account)(?:/|$)|api|trpc|_next|_vercel|.*\\..*).*)",
 };

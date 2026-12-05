@@ -1,12 +1,16 @@
 import createNextIntlPlugin from "next-intl/plugin";
+import { fileURLToPath } from "node:url";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const workspaceRoot = fileURLToPath(new URL("../../", import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  transpilePackages: ["@youngwon/auth-client"],
+  outputFileTracingRoot: workspaceRoot,
   turbopack: {
-    root: process.cwd(),
+    root: workspaceRoot,
   },
   async headers() {
     return [

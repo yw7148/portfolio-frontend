@@ -3,6 +3,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getPortfolio } from "@/content";
 import { routing, isLocale } from "@/i18n/routing";
+import { getUserAuthConfig } from "@/lib/user-auth";
 import { cn } from "@/lib/utils";
 import { NextIntlClientProvider } from "next-intl";
 import type { Metadata } from "next";
@@ -69,7 +70,7 @@ export default async function LocaleLayout({
             <a className="skip-link" href="#main-content">
               {locale === "ko" ? "본문으로 이동" : "Skip to content"}
             </a>
-            <Navbar />
+            <Navbar showAccount={getUserAuthConfig() !== null} />
             <div className="absolute inset-0 top-0 left-0 right-0 h-[120px] overflow-hidden z-0">
               <FlickeringGrid
                 className="h-full w-full"

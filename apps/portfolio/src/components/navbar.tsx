@@ -7,13 +7,15 @@ import {
   GithubIcon,
   HomeIcon,
   LanguagesIcon,
+  UserRoundIcon,
 } from "lucide-react";
 import { useLocale } from "next-intl";
+import NextLink from "next/link";
 
 const BLOG_URL = "https://blog.youngwon.me";
 const GITHUB_URL = "https://github.com/yw7148";
 
-export default function Navbar() {
+export default function Navbar({ showAccount }: { showAccount: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -27,6 +29,7 @@ export default function Navbar() {
           github: "GitHub (새 창)",
           locale: "English",
           theme: "테마 전환",
+          account: "내 계정",
         }
       : {
           navigation: "Site navigation",
@@ -35,6 +38,7 @@ export default function Navbar() {
           github: "GitHub (new tab)",
           locale: "Korean",
           theme: "Toggle theme",
+          account: "Your account",
         };
 
   return (
@@ -87,6 +91,11 @@ export default function Navbar() {
           aria-label={labels.theme}
           data-tooltip="Theme"
         />
+        {showAccount ? (
+          <NextLink className="dock-item" href="/account" aria-label={labels.account} data-tooltip={labels.account}>
+            <UserRoundIcon aria-hidden="true" />
+          </NextLink>
+        ) : null}
       </nav>
     </header>
   );
